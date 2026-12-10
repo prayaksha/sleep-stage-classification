@@ -6,7 +6,7 @@ This project predicts the sleep stage (Wake, N1, N2, N3 or REM) for every 30-sec
 
 > Built for FIT5149 (Applied Data Analysis) at Monash University, 2026. The code is coursework, so I keep it private under Monash's academic integrity rules. I'm happy to walk through it on request.
 
-![True vs predicted hypnogram for one night](figures/hypnogram_a.png)
+![True vs predicted hypnogram for one night](hypnogram_a.png)
 *One night (median score). Top row: the true stages. Middle row: the context-aware baseline, which flickers between stages. Bottom row: the CRF, which smooths the night into consolidated sleep cycles.*
 
 ## Highlights
@@ -40,9 +40,9 @@ Macro-F1 from 5-fold subject-grouped cross-validation:
 | Stacked CRF (submitted) | 0.721 |
 | **Kaggle public leaderboard** | **0.762** |
 
-![Confusion matrix of the submitted model](figures/confusion_matrix_a.png)
+![Confusion matrix of the submitted model](confusion_matrix_a.png)
 
-![Empirical vs learned stage transitions](figures/transition_matrices.png)
+![Empirical vs learned stage transitions](transition_matrices.png)
 *Left: how often each stage follows another in the real data. Right: the transition scores the CRF learned. They agree closely (Spearman 0.93), and the CRF learned to suppress physiologically implausible jumps such as N3 → REM.*
 
 ## What I learned
@@ -51,7 +51,7 @@ Macro-F1 from 5-fold subject-grouped cross-validation:
 - **The hardest stage isn't the rarest.** N3 is only 6% of epochs but reaches 0.66 F1. N1 is the hardest stage (about 0.45) because it's a transitional stage. Accuracy (about 0.78) would hide this, which is why macro-F1 is the right metric.
 - **A tidy prediction isn't necessarily a correct one.** On the worst night (0.46 macro-F1), the CRF produces a plausible-looking night that still misses the deep sleep.
 
-![Bayesian network for referral triage](figures/bayesian_network.png)
+![Bayesian network for referral triage](bayesian_network.png)
 
 ## Tools
 
